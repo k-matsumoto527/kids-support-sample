@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>〇〇KIDS — 児童発達支援・放課後等デイサービス｜岐阜県〇〇市</title>
+  <meta name="description" content="岐阜県〇〇市の児童発達支援・放課後等デイサービス「〇〇KIDS」。一人ひとりの“できた！”に寄り添い、ご家族を支えます。英語・タガログ語など多言語対応。見学・ご相談はお気軽に。">
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="〇〇KIDS — 児童発達支援・放課後等デイサービス">
+  <meta property="og:description" content="岐阜県〇〇市。一人ひとりの“できた！”に寄り添う児童発達支援・放課後等デイサービス。多言語対応。">
+  <meta property="og:locale" content="ja_JP">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Baloo+2:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #fdfaf2;
+      --cream-deep: #fef4e4;
+      --mint: #7fc6a0;
+      --mint-dark: #5fb487;
+      --mint-soft: #e6f4ec;
+      --orange: #f5a25a;
+      --orange-dark: #ef8f3e;
+      --orange-soft: #fdead6;
+      --sky: #8fcfe0;
+      --sky-soft: #e2f3f8;
+      --ink: #574d43;
+      --ink-soft: #8a7e72;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .en { font-family: 'Baloo 2', sans-serif; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; }
+    .reveal.show { animation: fadeUp 0.9s ease forwards; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    a { color: inherit; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 40px;
+      background: rgba(253,250,242,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--cream-deep);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .logo-mark {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--mint);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .logo span { color: var(--orange-dark); }
+
+    .nav { display: flex; align-items: center; gap: 22px; }
+    .nav a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.2s;
+    }
+    .nav a:hover { color: var(--mint-dark); }
+    .nav .nav-cta {
+      background: var(--orange);
+      color: var(--white);
+      padding: 9px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(245,162,90,0.32);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .nav .nav-cta:hover { color: var(--white); transform: translateY(-2px); box-shadow: 0 9px 20px rgba(245,162,90,0.4); }
+
+    .lang-toggle {
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 700; font-size: 0.82rem;
+      background: var(--white); color: var(--mint-dark);
+      border: 2px solid var(--mint); border-radius: 40px;
+      padding: 6px 16px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-toggle:hover { background: var(--mint); color: var(--white); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 6px;
+    }
+    .hamburger span { display: block; width: 24px; height: 2.5px; border-radius: 2px; background: var(--ink); transition: 0.25s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0;
+      background: rgba(253,250,242,0.98); z-index: 99;
+      flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { text-decoration: none; font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+    .mobile-menu .lang-toggle { font-size: 1rem; padding: 8px 22px; }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 80px 24px 100px;
+      background:
+        radial-gradient(circle at 15% 20%, var(--mint-soft) 0, transparent 38%),
+        radial-gradient(circle at 85% 30%, var(--sky-soft) 0, transparent 40%),
+        radial-gradient(circle at 70% 90%, var(--orange-soft) 0, transparent 42%),
+        var(--cream);
+    }
+    .hero-inner { max-width: 880px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-block;
+      background: var(--white);
+      color: var(--mint-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 20px;
+      border-radius: 40px;
+      box-shadow: 0 4px 12px rgba(87,77,67,0.08);
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 5.2vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+      margin-bottom: 22px;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(transparent 62%, var(--orange-soft) 62%);
+      padding: 0 4px;
+    }
+    .hero h1 .mint { color: var(--mint-dark); }
+    .hero p.lead {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; font-weight: 700; font-size: 0.95rem;
+      padding: 15px 34px; border-radius: 44px; cursor: pointer; border: none;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-primary { background: var(--orange); color: var(--white); box-shadow: 0 8px 20px rgba(245,162,90,0.35); }
+    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-3px); box-shadow: 0 12px 26px rgba(245,162,90,0.45); }
+    .btn-ghost { background: var(--white); color: var(--mint-dark); box-shadow: 0 6px 16px rgba(87,77,67,0.08); }
+    .btn-ghost:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(87,77,67,0.12); }
+
+    .hero-blob { position: absolute; font-size: 2.4rem; opacity: 0.8; animation: floaty 5s ease-in-out infinite; }
+    .hero-blob.b1 { top: 14%; left: 10%; }
+    .hero-blob.b2 { top: 24%; right: 12%; animation-delay: 1.2s; }
+    .hero-blob.b3 { bottom: 16%; left: 16%; animation-delay: 2s; }
+    .hero-blob.b4 { bottom: 22%; right: 14%; animation-delay: 0.6s; }
+
+    .wave { display: block; width: 100%; height: 60px; margin-top: -1px; }
+
+    /* ===== SECTION BASE ===== */
+    section { scroll-margin-top: 70px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .sec-pad { padding: 78px 0; }
+    .sec-head { text-align: center; margin-bottom: 50px; }
+    .sec-label {
+      display: inline-block;
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em;
+      color: var(--orange-dark);
+      margin-bottom: 8px;
+    }
+    .sec-label::before { content: "🌱 "; }
+    .sec-title {
+      font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .sec-title .en { display: block; font-size: 0.72rem; color: var(--mint); letter-spacing: 0.18em; margin-top: 6px; font-weight: 600; }
+
+    /* ===== ABOUT / PHILOSOPHY ===== */
+    .about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; }
+    .about-text h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; line-height: 1.6; margin-bottom: 20px; }
+    .about-text h2 .mint { color: var(--mint-dark); }
+    .about-text p { color: var(--ink-soft); margin-bottom: 16px; }
+    .about-visual {
+      aspect-ratio: 4/3;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--mint-soft), var(--sky-soft));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-visual .big-emoji { font-size: 5rem; animation: floaty 4s ease-in-out infinite; }
+    .about-visual .img-note {
+      position: absolute; bottom: 14px; right: 16px;
+      font-size: 0.72rem; color: var(--ink-soft); background: rgba(255,255,255,0.7);
+      padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* ===== SERVICES ===== */
+    .services { background: var(--cream); }
+    .svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .svc-card {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 38px 34px;
+      box-shadow: 0 10px 30px rgba(87,77,67,0.06);
+      border: 2px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .svc-card:hover { transform: translateY(-6px); box-shadow: 0 16px 38px rgba(87,77,67,0.1); }
+    .svc-card.mint:hover { border-color: var(--mint); }
+    .svc-card.orange:hover { border-color: var(--orange); }
+    .svc-icon {
+      width: 66px; height: 66px; border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem; margin-bottom: 20px;
+    }
+    .svc-card.mint .svc-icon { background: var(--mint-soft); }
+    .svc-card.orange .svc-icon { background: var(--orange-soft); }
+    .svc-card h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 4px; }
+    .svc-target { font-size: 0.82rem; font-weight: 700; color: var(--orange-dark); margin-bottom: 14px; }
+    .svc-card.mint .svc-target { color: var(--mint-dark); }
+    .svc-card p { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 18px; }
+    .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .svc-tags span { font-size: 0.78rem; font-weight: 500; background: var(--cream-deep); color: var(--ink); padding: 5px 13px; border-radius: 20px; }
+
+    /* ===== FEATURES (多言語など) ===== */
+    .features { background: var(--white); }
+    .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .feat-card { text-align: center; padding: 30px 22px; border-radius: 24px; background: var(--cream); transition: transform 0.2s; }
+    .feat-card:hover { transform: translateY(-5px); }
+    .feat-emoji {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 16px;
+      box-shadow: 0 6px 16px rgba(87,77,67,0.08);
+    }
+    .feat-card h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 8px; }
+    .feat-card p { font-size: 0.88rem; color: var(--ink-soft); }
+    .lang-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    .lang-badges span { font-size: 0.78rem; font-weight: 700; background: var(--sky-soft); color: var(--ink); padding: 5px 12px; border-radius: 20px; }
+
+    /* ===== FLOW (一日の流れ) ===== */
+    .day { background: var(--mint-soft); }
+    .day-line { max-width: 720px; margin: 0 auto; position: relative; }
+    .day-item { display: flex; align-items: flex-start; gap: 22px; padding: 14px 0; }
+    .day-time {
+      flex-shrink: 0; width: 78px; text-align: right;
+      font-weight: 900; color: var(--mint-dark); font-size: 1.05rem; padding-top: 14px;
+    }
+    .day-dot { flex-shrink: 0; position: relative; padding-top: 18px; }
+    .day-dot::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--orange); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--orange-soft); }
+    .day-dot::after { content: ""; position: absolute; top: 34px; left: 7px; width: 2px; height: calc(100% - 14px); background: var(--white); }
+    .day-item:last-child .day-dot::after { display: none; }
+    .day-body { background: var(--white); border-radius: 18px; padding: 14px 22px; flex: 1; box-shadow: 0 6px 16px rgba(87,77,67,0.05); }
+    .day-body h4 { font-size: 1rem; font-weight: 900; margin-bottom: 2px; }
+    .day-body p { font-size: 0.85rem; color: var(--ink-soft); }
+
+    /* ===== STEPS ===== */
+    .steps { background: var(--cream); }
+    .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .step-card { background: var(--white); border-radius: 24px; padding: 34px 26px; text-align: center; position: relative; box-shadow: 0 10px 28px rgba(87,77,67,0.06); }
+    .step-num {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--orange); color: var(--white);
+      font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+    }
+    .step-card h3 { font-size: 1.12rem; font-weight: 900; margin-bottom: 8px; }
+    .step-card p { font-size: 0.88rem; color: var(--ink-soft); }
+
+    /* ===== FACILITIES ===== */
+    .fac { background: var(--white); }
+    .fac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .fac-card { border-radius: 26px; overflow: hidden; box-shadow: 0 10px 30px rgba(87,77,67,0.07); background: var(--cream); }
+    .fac-photo { aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; position: relative; }
+    .fac-card:nth-child(1) .fac-photo { background: linear-gradient(135deg, var(--mint-soft), var(--sky-soft)); }
+    .fac-card:nth-child(2) .fac-photo { background: linear-gradient(135deg, var(--orange-soft), var(--cream-deep)); }
+    .fac-photo .img-note { position: absolute; bottom: 10px; right: 12px; font-size: 0.7rem; color: var(--ink-soft); background: rgba(255,255,255,0.7); padding: 3px 9px; border-radius: 16px; }
+    .fac-body { padding: 26px 28px 30px; }
+    .fac-body h3 { font-size: 1.25rem; font-weight: 900; margin-bottom: 14px; }
+    .fac-info { list-style: none; }
+    .fac-info li { display: flex; gap: 10px; font-size: 0.9rem; color: var(--ink-soft); padding: 5px 0; }
+    .fac-info li b { color: var(--ink); flex-shrink: 0; min-width: 64px; }
+    .fac-tel { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; background: var(--mint-soft); color: var(--mint-dark); font-weight: 900; font-size: 1.05rem; padding: 10px 22px; border-radius: 40px; text-decoration: none; }
+
+    /* ===== CTA / CONTACT ===== */
+    .contact { background: var(--cream); }
+    .contact-card {
+      max-width: 760px; margin: 0 auto;
+      background: linear-gradient(135deg, var(--mint), var(--mint-dark));
+      border-radius: 32px; padding: 56px 40px; text-align: center; color: var(--white);
+      box-shadow: 0 20px 50px rgba(95,180,135,0.3);
+    }
+    .contact-card h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 900; margin-bottom: 14px; }
+    .contact-card p { opacity: 0.95; margin-bottom: 30px; }
+    .contact-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .contact-actions .btn-primary { background: var(--white); color: var(--mint-dark); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+    .contact-actions .btn-primary:hover { background: var(--cream); }
+    .contact-actions .btn-tel { background: var(--orange); color: var(--white); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+    .contact-actions .btn-tel:hover { background: var(--orange-dark); }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--ink); color: #d9d0c6; padding: 46px 24px 30px; }
+    .foot-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .foot-logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; color: var(--white); }
+    .foot-logo .logo-mark { background: var(--mint); }
+    .foot-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    .foot-nav a { color: #d9d0c6; text-decoration: none; font-size: 0.88rem; }
+    .foot-nav a:hover { color: var(--white); }
+    .foot-bottom { max-width: 1080px; margin: 28px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); font-size: 0.78rem; color: #a99e92; text-align: center; }
+
+    .sample-ribbon {
+      position: fixed; bottom: 16px; left: 16px; z-index: 200;
+      background: var(--ink); color: var(--white);
+      font-size: 0.72rem; padding: 7px 14px; border-radius: 20px; opacity: 0.85;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 880px) {
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .feat-grid, .step-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      header { padding: 12px 20px; }
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      .svc-grid, .fac-grid { grid-template-columns: 1fr; }
+      .sec-pad { padding: 58px 0; }
+      .day-time { width: 64px; font-size: 0.95rem; }
+      .foot-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="#top">
+      <span class="logo-mark">🖐️</span>〇〇<span>KIDS</span>
+    </a>
+    <nav class="nav">
+      <a href="#about" data-en="About Us">わたしたちについて</a>
+      <a href="#services" data-en="Services">サービス</a>
+      <a href="#day" data-en="A Day Here">一日の流れ</a>
+      <a href="#facilities" data-en="Classrooms">教室紹介</a>
+      <a class="nav-cta" href="#contact" data-en="Visit / Inquire">見学・相談する</a>
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">🌐 English</button>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" data-en="About Us">わたしたちについて</a>
+    <a href="#services" data-en="Services">サービス</a>
+    <a href="#day" data-en="A Day Here">一日の流れ</a>
+    <a href="#facilities" data-en="Classrooms">教室紹介</a>
+    <a href="#contact" data-en="Visit / Inquire">見学・相談する</a>
+    <button class="lang-toggle" id="langToggleM" aria-label="Switch language">🌐 English</button>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <span class="hero-blob b1">🌷</span>
+    <span class="hero-blob b2">⭐</span>
+    <span class="hero-blob b3">🧸</span>
+    <span class="hero-blob b4">🎈</span>
+    <div class="hero-inner reveal">
+      <span class="hero-badge" data-en="〇〇 City, Gifu ・ Child Development & After-School Day Service">岐阜県〇〇市 ・ 児童発達支援 / 放課後等デイサービス</span>
+      <h1 data-en="Celebrating every child's <span class=&quot;hl&quot;>&quot;I did it!&quot;</span><br><span class=&quot;mint&quot;>— together.</span>">一人ひとりの<span class="hl">“できた！”</span>を、<br><span class="mint">いっしょに</span>よろこぶ。</h1>
+      <p class="lead" data-en="“Will my child be okay at their own pace?” — our specialist staff are here for those worries. Together with your family, we create a safe “second home.”">「うちの子のペースで大丈夫かな」——そんな不安に、専門スタッフが寄り添います。安心して通える“もうひとつのおうち”を、ご家族とつくります。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-en="🌿 Book a visit / inquiry">🌿 見学・ご相談はこちら</a>
+        <a class="btn btn-ghost" href="#services" data-en="See our services">サービスを見る</a>
+      </div>
+    </div>
+  </section>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffffff" d="M0,40 C240,70 480,10 720,30 C960,50 1200,15 1440,35 L1440,60 L0,60 Z"></path></svg>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about sec-pad" id="about">
+    <div class="wrap">
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <span class="sec-label" data-en="About Us">わたしたちについて</span>
+          <h2 data-en="Caring for each child's “now,”<br><span class=&quot;mint&quot;>and the whole family.</span>">子どもの「いま」に寄り添い、<br><span class="mint">ご家族まるごと</span>支えます。</h2>
+          <p data-en="At 〇〇 KIDS, we cherish every small “I did it!”, tailoring our support to each child's stage of development and individual traits.">〇〇KIDSは、障害のあるお子さま一人ひとりの発達の状態や特性に合わせて、「できた！」の小さな一歩を大切に育む施設です。</p>
+          <p data-en="Through play and everyday moments, we draw out each child's “I want to try.” We value connection with the local community (inclusion) and put real care into supporting families, too.">遊びや生活の中での関わりを通して、お子さまの“やってみたい”気持ちを引き出します。地域とのつながり（インクルージョン）を大切にし、ご家庭への支援にも力を入れています。</p>
+          <p data-en="Not sure where to turn? You're welcome to reach out even at that very first step.">「どこに相談したらいいか分からない」——そんな段階からのご相談も大歓迎です。</p>
+        </div>
+        <div class="about-visual">
+          <span class="big-emoji">🌈</span>
+          <span class="img-note" data-en="* Sample image (replace with a real photo)">※ サンプル画像（実際の写真に差し替え）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services sec-pad" id="services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label" data-en="Services">サービス</span>
+        <h2 class="sec-title"><span data-en="Two services to support growth">2つの支援で、成長をサポート</span><span class="en">OUR SERVICES</span></h2>
+      </div>
+      <div class="svc-grid reveal">
+        <div class="svc-card mint">
+          <div class="svc-icon">🧩</div>
+          <h3 data-en="Child Development Support">児童発達支援</h3>
+          <p class="svc-target" data-en="For: preschool-age children">対象：未就学のお子さま</p>
+          <p data-en="We provide developmental support through play and daily life, matched to each child's challenges and traits. With both group and individual approaches, we nurture growth at each child's own pace.">一人ひとりの発達の課題や特性に応じて、遊びや日常生活を通した発達支援を行います。集団・個別の両面から、無理なくその子のペースで成長を見守ります。</p>
+          <div class="svc-tags"><span data-en="Individual support">個別支援</span><span data-en="Group play">集団あそび</span><span data-en="Daily habits">生活習慣</span><span data-en="Family support">家族支援</span></div>
+        </div>
+        <div class="svc-card orange">
+          <div class="svc-icon">🎒</div>
+          <h3 data-en="After-School Day Service">放課後等デイサービス</h3>
+          <p class="svc-target" data-en="For: ages 6–18 (up to 20 if needed)">対象：6〜18歳（必要に応じ20歳まで）</p>
+          <p data-en="After school on school days, and all day when school is closed. Through activities that build life and social skills, we create a “place to belong” after school.">学校のある日は放課後に、休校日は1日を通して。生活能力の向上や社会性を育む活動を行い、子どもたちの“放課後の居場所”をつくります。</p>
+          <div class="svc-tags"><span data-en="A place to belong">放課後の居場所</span><span data-en="Creative activities">創作活動</span><span data-en="Outings">お出かけ</span><span data-en="Homework help">宿題サポート</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features sec-pad" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label" data-en="Three reasons to feel at ease">〇〇KIDSの3つの安心</span>
+        <h2 class="sec-title"><span data-en="Comfortable from day one">はじめてでも、安心して通えます</span><span class="en">OUR STRENGTHS</span></h2>
+      </div>
+      <div class="feat-grid reveal">
+        <div class="feat-card">
+          <div class="feat-emoji">🌏</div>
+          <h3 data-en="Multilingual support">多言語に対応</h3>
+          <p data-en="Children and families with roots overseas can feel at ease. Communicating in your home language helps you attend with peace of mind.">外国にルーツのあるお子さま・ご家族も安心。母語でのやりとりで、不安なく通っていただけます。</p>
+          <div class="lang-badges"><span>English</span><span>Tagalog</span><span>Bisaya</span><span>Português</span></div>
+        </div>
+        <div class="feat-card">
+          <div class="feat-emoji">👩‍🏫</div>
+          <h3 data-en="Specialist staff on site">専門スタッフが在籍</h3>
+          <p data-en="Specialist staff who support child development provide care tailored to each child. We also coordinate with and support nurseries and schools.">子どもの発達を支える専門スタッフが、一人ひとりに合わせた支援を行います。保育所等との連携・後方支援にも対応します。</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-emoji">🏡</div>
+          <h3 data-en="Small groups, attentive care">少人数で、ていねいに</h3>
+          <p data-en="Each classroom has a capacity of 10. We value a warm environment where every child gets the attention they need.">各教室は定員10名。子ども一人ひとりにしっかり目が届く、あたたかな環境を大切にしています。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DAY FLOW ===== -->
+  <section class="day sec-pad" id="day">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label" data-en="A Day Here">一日の流れ</span>
+        <h2 class="sec-title"><span data-en="A day at the after-school service">放課後等デイサービスの一日</span><span class="en">A DAY AT 〇〇</span></h2>
+      </div>
+      <div class="day-line reveal">
+        <div class="day-item"><div class="day-time">14:00</div><div class="day-dot"></div><div class="day-body"><h4 data-en="Pick-up & arrival">お迎え・登所</h4><p data-en="Staff pick children up from school. The day begins with a cheerful “Welcome back!”">学校までスタッフがお迎え。「おかえり！」から一日が始まります。</p></div></div>
+        <div class="day-item"><div class="day-time">14:30</div><div class="day-dot"></div><div class="day-body"><h4 data-en="Morning circle & homework">はじまりの会・宿題</h4><p data-en="We check today's plan, then settle calmly into homework and tasks.">今日の予定を確認。宿題や課題にも落ち着いて取り組みます。</p></div></div>
+        <div class="day-item"><div class="day-time">15:30</div><div class="day-dot"></div><div class="day-body"><h4 data-en="Snack & free play">おやつ・自由あそび</h4><p data-en="Snack time together, then relaxing with favorite activities.">みんなでおやつタイム。好きな遊びでリラックスします。</p></div></div>
+        <div class="day-item"><div class="day-time">16:00</div><div class="day-dot"></div><div class="day-body"><h4 data-en="Activity program">活動プログラム</h4><p data-en="Crafts, exercise, social skills and more — a different activity each day.">創作・運動・ソーシャルスキルなど、日替わりの活動を楽しみます。</p></div></div>
+        <div class="day-item"><div class="day-time">17:00</div><div class="day-dot"></div><div class="day-body"><h4 data-en="Tidy-up & closing circle">おかたづけ・帰りの会</h4><p data-en="We look back on the day together, then take each child safely home.">今日の振り返りをして、ご自宅までお送りします。</p></div></div>
+      </div>
+      <p style="text-align:center;margin-top:24px;font-size:0.8rem;color:var(--ink-soft);" data-en="* This daily schedule is a sample and can be edited to match your actual program.">※ 一日の流れはサンプルです。実際の内容に合わせて編集できます。</p>
+    </div>
+  </section>
+
+  <!-- ===== STEPS ===== -->
+  <section class="steps sec-pad" id="steps">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label" data-en="How to start">ご利用までの流れ</span>
+        <h2 class="sec-title"><span data-en="Easy 3 steps">かんたん3ステップ</span><span class="en">HOW TO START</span></h2>
+      </div>
+      <div class="step-grid reveal">
+        <div class="step-card"><div class="step-num">1</div><h3 data-en="Get in touch">お問い合わせ</h3><p data-en="Contact us by phone or form anytime. Questions alone are perfectly welcome.">まずはお電話またはフォームでお気軽にご連絡ください。ご質問だけでも大丈夫です。</p></div>
+        <div class="step-card"><div class="step-num">2</div><h3 data-en="Visit & meeting">見学・面談</h3><p data-en="Tour the classroom and share your child's needs and your wishes. We'll also complete the application together.">教室を見学いただき、お子さまの様子やご希望をお聞きします。申込書類のご記入も行います。</p></div>
+        <div class="step-card"><div class="step-num">3</div><h3 data-en="Start attending">ご利用開始</h3><p data-en="We check availability and contact you once everything is ready — so you can start with confidence.">空き状況を確認し、利用準備が整い次第ご連絡。安心してご利用を始められます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FACILITIES ===== -->
+  <section class="fac sec-pad" id="facilities">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label" data-en="Our Classrooms">教室紹介</span>
+        <h2 class="sec-title"><span data-en="Two classrooms, ready to welcome you">2つの教室で、お待ちしています</span><span class="en">OUR CLASSROOMS</span></h2>
+      </div>
+      <div class="fac-grid reveal">
+        <div class="fac-card">
+          <div class="fac-photo">🏫<span class="img-note" data-en="* Sample image">※ サンプル画像</span></div>
+          <div class="fac-body">
+            <h3>〇〇KIDS</h3>
+            <ul class="fac-info">
+              <li><b data-en="Address">住所</b><span data-en="〇〇, 〇〇 City, Gifu">岐阜県〇〇市〇〇 ＊-＊-＊</span></li>
+              <li><b data-en="Hours">営業</b><span data-en="Mon–Fri 9:00–18:00 / Sat 10:00–16:00">月〜金 9:00–18:00 ／ 土 10:00–16:00</span></li>
+              <li><b data-en="Capacity">定員</b><span data-en="10 children">10名</span></li>
+            </ul>
+            <a class="fac-tel" href="tel:00000000000">📞 000-0000-0000</a>
+          </div>
+        </div>
+        <div class="fac-card">
+          <div class="fac-photo">🏠<span class="img-note" data-en="* Sample image">※ サンプル画像</span></div>
+          <div class="fac-body">
+            <h3>〇〇SMILE</h3>
+            <ul class="fac-info">
+              <li><b data-en="Address">住所</b><span data-en="〇〇, 〇〇 City, Gifu">岐阜県〇〇市〇〇 ＊-＊-＊</span></li>
+              <li><b data-en="Hours">営業</b><span data-en="Mon–Fri 9:00–18:00">月〜金 9:00–18:00</span></li>
+              <li><b data-en="Capacity">定員</b><span data-en="10 children">10名</span></li>
+            </ul>
+            <a class="fac-tel" href="tel:00000000000">📞 000-0000-0000</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact sec-pad" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2 data-en="Visits & inquiries — anytime.">見学・ご相談は、お気軽に。</h2>
+        <p data-en="“What's it like?” “Can my child attend?” — whatever's on your mind, let's talk. Our specialist staff will guide you warmly.">「どんなところ？」「うちの子も通える？」——どんな小さなことでも、まずはお話を聞かせてください。専門スタッフがやさしくご案内します。</p>
+        <div class="contact-actions">
+          <a class="btn btn-tel" href="tel:00000000000">📞 000-0000-0000</a>
+          <a class="btn btn-primary" href="#" data-en="✉️ Contact form">✉️ お問い合わせフォーム</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <div class="foot-logo"><span class="logo-mark">🖐️</span>〇〇KIDS</div>
+        <p style="font-size:0.82rem;margin-top:10px;color:#a99e92;" data-en="Child development & after-school day service<br>in 〇〇 City, Gifu">岐阜県〇〇市の児童発達支援・<br>放課後等デイサービス</p>
+      </div>
+      <nav class="foot-nav">
+        <a href="#about" data-en="About Us">わたしたちについて</a>
+        <a href="#services" data-en="Services">サービス</a>
+        <a href="#day" data-en="A Day Here">一日の流れ</a>
+        <a href="#facilities" data-en="Classrooms">教室紹介</a>
+        <a href="#contact" data-en="Contact">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">© 2026 〇〇KIDS（サンプル）｜ This is a sample design. ※情報は架空・抽象化しています</div>
+  </footer>
+
+  <div class="sample-ribbon" data-en="SAMPLE｜Renewal proposal design">SAMPLE｜リニューアル提案デザイン</div>
+
+  <script>
+    // ===== 言語切り替え (JP <-> EN) =====
+    var i18nEls = document.querySelectorAll('[data-en]');
+    // 初期表示(日本語)のHTMLを保存
+    i18nEls.forEach(function(el){ el.dataset.ja = el.innerHTML; });
+    var currentLang = 'ja';
+    function setLang(lang){
+      currentLang = lang;
+      i18nEls.forEach(function(el){
+        el.innerHTML = (lang === 'en') ? el.dataset.en : el.dataset.ja;
+      });
+      document.documentElement.lang = lang;
+      var label = (lang === 'en') ? '🌐 日本語' : '🌐 English';
+      var t1 = document.getElementById('langToggle');
+      var t2 = document.getElementById('langToggleM');
+      if (t1) t1.textContent = label;
+      if (t2) t2.textContent = label;
+    }
+    function toggleLang(){ setLang(currentLang === 'ja' ? 'en' : 'ja'); }
+    document.getElementById('langToggle').addEventListener('click', toggleLang);
+    document.getElementById('langToggleM').addEventListener('click', function(){
+      toggleLang();
+      mm.classList.remove('open'); hb.classList.remove('open'); document.body.style.overflow = '';
+    });
+
+    // ===== スクロールで出現 =====
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    // ===== ハンバーガー =====
+    var hb = document.getElementById('hamburger');
+    var mm = document.getElementById('mobileMenu');
+    hb.addEventListener('click', function(){
+      var open = mm.classList.toggle('open');
+      hb.classList.toggle('open', open);
+      hb.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    mm.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mm.classList.remove('open'); hb.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+  </script>
+
+</body>
+</html>
