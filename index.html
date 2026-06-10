@@ -145,14 +145,15 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: 80px 24px 100px;
+      padding: 116px 24px 132px;
       background:
-        radial-gradient(circle at 15% 20%, var(--mint-soft) 0, transparent 38%),
-        radial-gradient(circle at 85% 30%, var(--sky-soft) 0, transparent 40%),
-        radial-gradient(circle at 70% 90%, var(--orange-soft) 0, transparent 42%),
-        var(--cream);
+        linear-gradient(rgba(253,250,242,0.82) 0%, rgba(253,250,242,0.66) 55%, rgba(253,250,242,0.80) 100%),
+        url('image/hero.png') center/cover no-repeat;
     }
-    .hero-inner { max-width: 880px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+    .hero-inner {
+      max-width: 880px; margin: 0 auto; text-align: center; position: relative; z-index: 2;
+      text-shadow: 0 1px 10px rgba(253,250,242,0.7);
+    }
     .hero-badge {
       display: inline-block;
       background: var(--white);
